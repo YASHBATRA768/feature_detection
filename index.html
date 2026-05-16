@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Drone Target Matcher</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #00ffcc;
+        }
+
+        .container {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        img {
+            width: 300px;
+            border: 2px solid white;
+        }
+
+        .card {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00ffcc;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Drone Target Matching Dashboard</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <p>Upload Seed Image</p>
+
+        <input type="file" name="seed" required>
+
+        <p>Upload Query Image</p>
+
+        <input type="file" name="query" required>
+
+        <br><br>
+
+        <button type="submit">
+            Run Matching
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="container">
+
+        <div class="card">
+
+            <h2>Seed</h2>
+
+            <img src="{{ seed_path }}">
+
+        </div>
+
+        <div class="card">
+
+            <h2>Query</h2>
+
+            <img src="{{ query_path }}">
+
+        </div>
+
+        <div class="card">
+
+            <h2>Results</h2>
+
+            <p>
+                Cosine Similarity:
+                {{ result.cosine }}
+            </p>
+
+            <p>
+                ORB Matches:
+                {{ result.orb_matches }}
+            </p>
+
+            <p>
+                Homography Inliers:
+                {{ result.inliers }}
+            </p>
+
+            <h2>
+                MATCH:
+                {{ result.match }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>
